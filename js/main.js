@@ -122,13 +122,3 @@ if (contactForm) {
     contactForm.reset();
   });
 }
-
-// ---------- Newsletter form (front-end only) ----------
-const newsletterForm = document.getElementById("newsletter-form");
-if (newsletterForm) {
-  newsletterForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    document.getElementById("newsletter-note").classList.add("visible");
-    newsletterForm.reset();
-  });
-}

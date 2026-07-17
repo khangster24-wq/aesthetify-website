@@ -6,6 +6,9 @@
 <title>Aesthetify — Custom Posters, Saigon</title>
 <meta name="description" content="Bold, editorial poster prints — athletes, music, and custom designs. Based in Saigon, citywide shipping.">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  :where(.sib-form-message-panel) { display: none; }
+</style>
 </head>
 <body>
 
@@ -74,11 +77,20 @@
       <span class="eyebrow">Stay in the loop</span>
       <h2>New drops, first look.</h2>
       <p>Join the list for early access to new poster drops and the occasional discount.</p>
-      <form id="newsletter-form">
-        <input type="email" placeholder="you@email.com" required>
+
+      <div id="error-message" class="sib-form-message-panel" style="font-size:13px; padding:14px 16px; border:1px solid #ff4949; background-color:#ffeded; color:#661d1d; margin-bottom:18px;">
+        Your subscription could not be saved. Please try again.
+      </div>
+      <div id="success-message" class="sib-form-message-panel" style="font-size:13px; padding:14px 16px; border:1px solid var(--accent); background-color:var(--bg-alt); color:var(--ink); margin-bottom:18px;">
+        Your subscription has been successful.
+      </div>
+
+      <form id="sib-form" method="POST" action="https://c1a95856.sibforms.com/serve/MUIFADkcKC5W-ES_Rbw-cUZejTCfLLVe1rao0tpSEgol5ViSJWm3rZ5zey4j_8rWmLZP5IHOHQYeTtZgm5wbZeSZJ336lRw-Dq0rkOCoG9pIXYwQK2r5K8rnqcHzpZrbPb6mmcKKqTQ41tJZ0ZjMoXN5h8pFRSef4fwlfVXubIgQONbF4orVWm0t6ly4_QEVu2TdAuxwNDjlaDEffQ==" data-type="subscription">
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="you@email.com" data-required="true" required>
+        <input type="text" name="email_address_check" value="" style="display:none;">
+        <input type="hidden" name="locale" value="en">
         <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
-      <p class="form-note" id="newsletter-note">Thanks — you're on the list.</p>
     </div>
   </div>
 </section>
@@ -119,5 +131,25 @@
 
 <script src="js/products.js?v=2"></script>
 <script src="js/main.js?v=2"></script>
+<script>
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
+  window.LOCALE = 'en';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
+  window.REQUIRED_ERROR_MESSAGE = "This field cannot be left blank. ";
+  window.GENERIC_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
+  window.INVALID_NUMBER = "The information provided is invalid. Please review the field format and try again.";
+  window.INVALID_DATE = "Please enter a valid date";
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Please select at least 1 option';
+  window.translation = {
+    common: {
+      selectedList: '{quantity} list selected',
+      selectedLists: '{quantity} lists selected',
+      selectedOption: '{quantity} selected',
+      selectedOptions: '{quantity} selected',
+    }
+  };
+  var AUTOHIDE = Boolean(0);
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 </body>
 </html>
